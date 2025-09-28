@@ -1,5 +1,5 @@
-import 'package:flutter_oceantech/common/contant.dart';
+import 'get_di.dart';
 
 init() async {
-  await firebaseConfig.init();
+  await GetDi.init();
 }

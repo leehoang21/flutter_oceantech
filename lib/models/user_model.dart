@@ -1,8 +1,9 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter_oceantech/models/address_model.dart';
 
 class UserModel {
   final String email;
-  final String address;
+  final AddressModel address;
   final String uid;
 
   UserModel({
@@ -17,7 +18,7 @@ class UserModel {
     }
     final data = snapshot.data() as Map<String, dynamic>;
 
-    return UserModel._fromJson(
+    return UserModel.fromJson(
       {
         ...data,
         "uid": snapshot.id,
@@ -25,21 +26,21 @@ class UserModel {
     );
   }
 
-  factory UserModel._fromJson(Map<String, dynamic> json) => UserModel(
+  factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
         email: json["email"] ?? '',
-        address: json["address"] ?? '',
+        address: AddressModel.fromJson(json["address"] ?? {}),
         uid: json["uid"] ?? '',
       );
 
   factory UserModel.empty() => UserModel(
         email: '',
-        address: '',
+        address: AddressModel.empty(),
         uid: '',
       );
 
   Map<String, dynamic> toJson() => {
         "email": email,
-        "address": address,
+        "address": address.toJson(),
       };
 
   @override
@@ -49,7 +50,8 @@ class UserModel {
 
   UserModel copyWith({
     String? email,
-    String? address,
+    AddressModel? address,
+    int? status,
   }) {
     return UserModel(
       email: email ?? this.email,

@@ -32,6 +32,8 @@ class TextFieldWidget extends StatelessWidget {
   final bool? enabled;
   final int? maxLines;
   final Widget? counter;
+  final Function(String)? onFieldSubmitted;
+  final BoxConstraints? prefixIconConstraints;
 
   const TextFieldWidget({
     super.key,
@@ -60,6 +62,8 @@ class TextFieldWidget extends StatelessWidget {
     this.maxLines,
     this.readOnly,
     this.counter,
+    this.onFieldSubmitted,
+    this.prefixIconConstraints,
   });
 
   @override
@@ -82,6 +86,7 @@ class TextFieldWidget extends StatelessWidget {
             : textStyle?.color,
       ),
       onSaved: onSaved,
+      onFieldSubmitted: onFieldSubmitted,
       validator: validate,
       autovalidateMode: autovalidateMode,
       inputFormatters: inputFormatter,
@@ -98,6 +103,7 @@ class TextFieldWidget extends StatelessWidget {
         hintText: hintText,
         hintStyle: textStyle,
         prefixIcon: prefixIcon,
+        prefixIconConstraints: prefixIconConstraints,
         suffixIcon: suffixIcon,
         filled: true,
         enabledBorder: const OutlineInputBorder(

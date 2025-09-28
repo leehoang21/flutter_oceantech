@@ -4,18 +4,9 @@ void logger(Object? message) {
   log('app_logger: {${message.toString()}}');
 }
 
-bool isNullEmpty(Object? object) {
-  if (object == null || object == 'null') {
-    return true;
-  }
-  if (object == '') {
-    return true;
-  }
-  if (object is Iterable && object.isEmpty) {
-    return true;
-  }
-  if (object is Map && object.isEmpty) {
-    return true;
-  }
+bool isNullEmpty(Object? o) {
+  if (o == null) return true;
+  if (o is String) return o.trim().isEmpty;
+  if (o is Iterable || o is Map) return (o as dynamic).isEmpty;
   return false;
 }
